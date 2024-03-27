@@ -252,6 +252,16 @@ disable404 = true
         title = "Skills & Proficiency"
 
         [[params.certificates.list]]
+        title = "AWS Certificate"
+        type = "credly"
+        badgeId = "12345-36b4-497d-b62f-135d6d24531a"
+
+        [[params.certificates.list]]
+        title = "AWS Certificate"
+        type = "credly"
+        badgeId = "ba49dd74-36b4-497d-b62f-135d6d24531a"
+
+        [[params.certificates.list]]
         title = "Python & Django Certificate"
         url = "https://wcs.smartdraw.com/certificate/img/certificate-2.jpg?bn=15100111791"
 
