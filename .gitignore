@@ -14,5 +14,6 @@ node_modules/
 *.swo
 *~
 
-# Generated
+# Generated PDFs (except the auto-generated resume)
 *.pdf
+!exampleSite/static/resume.pdf
