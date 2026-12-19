@@ -13,7 +13,10 @@ const outputPath = path.resolve(output);
     console.log(`Generating PDF from: ${url}`);
     console.log(`Output: ${outputPath}`);
 
-    const browser = await puppeteer.launch({ headless: 'new' });
+    const browser = await puppeteer.launch({
+        headless: 'new',
+        args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : []
+    });
     const page = await browser.newPage();
 
     // Force screen media so PDF keeps all colors, gradients, and backgrounds
