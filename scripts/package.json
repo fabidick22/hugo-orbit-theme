@@ -1,0 +1,10 @@
+{
+  "name": "hugo-orbit-theme-scripts",
+  "private": true,
+  "scripts": {
+    "generate-pdf": "node generate-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}
