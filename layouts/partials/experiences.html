@@ -12,6 +12,17 @@
                     </div><!--//meta-->
                     <div class="details">
                         <p>{{ with .details }}{{ . | markdownify }}{{ end }}</p>
+                        {{ with .tools }}
+                        <div class="tools">
+                            {{ range . }}
+                            {{ if .icon }}
+                            <span class="tool-badge"><span class="tool-icon"><i class="{{ .icon }}"></i></span><span class="tool-name">{{ .name }}</span></span>
+                            {{ else }}
+                            <span class="label label-default">{{ .name }}</span>
+                            {{ end }}
+                            {{ end }}
+                        </div>
+                        {{ end }}
                     </div><!--//details-->
                 </div><!--//item-->
 				{{ end }}
