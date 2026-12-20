@@ -42,7 +42,7 @@ jobs:
         run: |
           hugo server -s exampleSite --port 1313 &
           sleep 3
-          node scripts/generate-pdf.js http://127.0.0.1:1313 exampleSite/static/resume.pdf
+          node scripts/generate-pdf.js http://localhost:1313 exampleSite/static/resume.pdf
           kill %1
 
       - name: Commit PDF if changed
