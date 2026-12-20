@@ -15,7 +15,10 @@ const outputPath = path.resolve(output);
 
     const browser = await puppeteer.launch({
         headless: 'new',
-        args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : []
+        args: [
+            '--font-render-hinting=none',
+            ...(process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : [])
+        ]
     });
     const page = await browser.newPage();
 
@@ -23,22 +26,18 @@ const outputPath = path.resolve(output);
     await page.emulateMediaType('screen');
 
     await page.setViewport({ width: 1024, height: 768 });
-    await page.goto(url, { waitUntil: 'load', timeout: 15000 });
+    await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
+
+    // Wait for web fonts (Font Awesome + Devicon) to fully load
+    await page.evaluateHandle('document.fonts.ready');
 
     // Wait for skill bar animations and remaining assets
     await new Promise(r => setTimeout(r, 2000));
 
-    // Hide elements not needed in the PDF, remove body padding for tight capture
+    // Hide elements not needed in the PDF
     await page.evaluate(() => {
-        const footer = document.querySelector('.footer');
-        if (footer) footer.style.display = 'none';
-
-        const translations = document.querySelector('.translations-container');
-        if (translations) translations.style.display = 'none';
-
-        document.body.style.padding = '0';
-        document.body.style.margin = '0';
-        document.body.style.background = '#fff';
+        document.querySelector('.footer')?.remove();
+        document.querySelector('.translations-container')?.remove();
     });
 
     // Get wrapper width and resize viewport to match exactly
@@ -47,7 +46,10 @@ const outputPath = path.resolve(output);
     });
     await page.setViewport({ width: wrapperWidth, height: 768 });
 
-    // Re-measure after viewport resize
+    // Let layout settle after viewport change
+    await new Promise(r => setTimeout(r, 500));
+
+    // Measure wrapper content
     const dimensions = await page.evaluate(() => {
         const wrapper = document.querySelector('.wrapper');
         return {
@@ -56,16 +58,19 @@ const outputPath = path.resolve(output);
         };
     });
 
-    // Single-page PDF matching the wrapper exactly
+    // Single-page PDF with a white border around the content.
+    // The border is baked into the page dimensions (no PDF margins)
+    // to avoid rounding mismatches that could trigger a second page.
+    const pad = 250;
     await page.pdf({
         path: outputPath,
-        width: `${dimensions.width}px`,
-        height: `${dimensions.height + 1}px`,
+        width: `${dimensions.width + pad * 2}px`,
+        height: `${dimensions.height + pad * 2}px`,
         printBackground: true,
-        margin: { top: 0, right: 0, bottom: 0, left: 0 }
+        margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' }
     });
 
     await browser.close();
 
-    console.log(`PDF generated: ${outputPath} (${dimensions.width}x${dimensions.height}px)`);
+    console.log(`PDF generated: ${outputPath} (${dimensions.width}x${dimensions.height}px content, ${pad}px border)`);
 })();
