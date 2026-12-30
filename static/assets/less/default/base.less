@@ -130,6 +130,25 @@ p {
             margin-bottom: 0px;
         }
     }
+    .references-container {
+        .items {
+            margin-bottom: 15px;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        .meta {
+            color: rgba(256, 256, 256, 0.6);
+            font-weight: 500;
+            margin-bottom: 0px;
+            margin-top: 0;
+        }
+        .time {
+            color: rgba(256, 256, 256, 0.6);
+            font-weight: 500;
+            margin-bottom: 0px;
+        }
+    }
     .language-container {
         .lang-desc {
             color: rgba(256, 256, 256, 0.6);
@@ -292,6 +311,30 @@ p {
     }
 }
 
+.certificateset {
+    .item {
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+    .level-title {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+    .level-img {
+        max-height: 100%;
+        background: @smoky-white !important;
+        border-radius: 5px;
+
+        img {
+            max-width: 100%;
+        }
+    }
+
+
+}
+
 
 
 .footer {
@@ -313,13 +356,13 @@ p {
     border-color: @theme-color;
 }
 .timeline-item {
-    padding: 1em 2em 2em;
+    padding: 1em 2em 1em;
     position: relative;
     color: rgba(0, 0, 0, 0.7);
     border-right: 2px solid rgba(0, 0, 0, 0.3);
 
     p {
-        font-size: 1rem;
+        font-size: 14px;
     }
     &::before {
         content: attr(date-is);

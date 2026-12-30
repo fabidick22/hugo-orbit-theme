@@ -10,7 +10,13 @@
   translation: Proyectos
 - id: skills
   translation: Habilidades y Competencias
+- id: certificates
+  translation: Cursos y Certificados
 - id: summary
   translation: Perfil de la carrera
 - id: contact
   translation: Contactos
+- id: references
+  translation: Referencias laborales
+- id: downloads
+  translation: Descargas

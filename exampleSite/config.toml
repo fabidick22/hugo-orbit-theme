@@ -3,7 +3,9 @@
 baseurl = "http://example.org/"
 languageCode = "en-us"
 title = "John Doe Resume"
-theme = "hugo-orbit-theme"
+theme = "../../hugo-orbit-theme"
+themesDir = "."
+staticDir = "../static"
 googleAnalytics = "UA-XXXXXXX-Y"
 
 # Do not build files for websites. Need them? Set to false
@@ -106,6 +108,23 @@ disable404 = true
         language = "Russian"
         level = "Professional"
 
+
+    # References section
+    [params.references]
+        enable = true
+        title = "References"
+
+        [[params.references.list]]
+        name = "Contact Name"
+        email = "contact@gmail.com"
+        phone = "+00 000 0000000"
+
+        [[params.references.list]]
+        name = "Contact Name"
+        email = "contact@gmail.com"
+        phone = "+00 000 0000000"
+
+
     # Interests section
     [params.interests]
         enable = true
@@ -119,6 +138,18 @@ disable404 = true
 
         [[params.interests.list]]
         interest = "Cooking"
+
+
+    # Downloads section
+    [params.downloads]
+        enable = true
+        title = "Downloads"
+
+        [[params.downloads.list]]
+        name = "CV / Resume"
+        icon = "fa-file-pdf-o"
+        filepath = "path/resume.pdf"
+
 
 # Main body sections
 
@@ -164,28 +195,25 @@ disable404 = true
 
         [[params.projects.list]]
         title = "Hugrid"
-        url = "https://github.com/aerohub/hugrid"
+        gh_repository_url = "aerohub/hugrid"
         tagline = "Grid theme for Hugo. It's a kind of boilerplate to perform anyone or anything quickly. Portfolio, collection, bookmarks, contacts and so on"
 
         [[params.projects.list]]
         title = "Simple FAQ Theme for Hugo"
-        url = "https://github.com/aerohub/hugo-faq-theme"
+        gh_repository_url = "aerohub/hugo-faq-theme"
         tagline = "Simple FAQ Theme for Hugo. You may use this theme for building very simple FAQs or note lists."
 
         [[params.projects.list]]
         title = "Hugo Identity"
-        url = "https://github.com/aerohub/hugo-identity-theme"
+        gh_repository_url = "aerohub/hugo-identity-theme"
         tagline = "Little profile/card-style template for Hugo."
 
         [[params.projects.list]]
         title = "Orbit"
-        url = "https://github.com/aerohub/hugo-orbit-theme"
+        gh_repository_url = "aerohub/hugo-orbit-theme"
         tagline = "Hugo Resume/CV Theme for Developers."
 
-        [[params.projects.list]]
-        title = "Me"
-        url = "https://github.com/aerohub/hugo-me-theme"
-        tagline = "A simple responsive Hugo theme for personal site."
+
 
     # Skills section
     [params.skills]
@@ -216,6 +244,31 @@ disable404 = true
         [[params.skills.list]]
         skill = "Sketch & Photoshop"
         level = "60%"
+
+    # Certificates section
+    [params.certificates]
+        enable = true
+        icon = "fa-certificate"
+        title = "Skills & Proficiency"
+
+        [[params.certificates.list]]
+        title = "AWS Certificate"
+        type = "credly"
+        badgeId = "12345-36b4-497d-b62f-135d6d24531a"
+
+        [[params.certificates.list]]
+        title = "AWS Certificate"
+        type = "credly"
+        badgeId = "ba49dd74-36b4-497d-b62f-135d6d24531a"
+
+        [[params.certificates.list]]
+        title = "Python & Django Certificate"
+        url = "https://wcs.smartdraw.com/certificate/img/certificate-2.jpg?bn=15100111791"
+
+        [[params.certificates.list]]
+        title = "jQuery Certificate"
+        url = "https://wcs.smartdraw.com/certificate/img/certificate-2.jpg?bn=15100111791"
+
 
     # Footer section
 
