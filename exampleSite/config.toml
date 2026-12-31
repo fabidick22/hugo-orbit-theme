@@ -1,7 +1,7 @@
 # Page settings
 
 baseurl = "http://example.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "John Doe Resume"
 theme = "../../hugo-orbit-theme"
 themesDir = "."
