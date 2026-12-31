@@ -4,6 +4,7 @@
 				{{ range .Site.Params.references.list }}
                 <div class="items">
                     <h4 class="degree">{{ .name }}</h4>
+                    {{ if .role }}<h5 class="meta">{{ .role }}</h5>{{ end }}
                     <a class="meta" href="tel:{{ .phone }}">{{ .phone }}</a>
                     <a class="time" href="mailto:{{ .email }}">{{ .email }}</a>
                 </div><!--//item-->
